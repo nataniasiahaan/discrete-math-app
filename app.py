@@ -37,19 +37,19 @@ if page == "🏠 Home":
     col1, col2, col3 = st.columns(3)
     with col1:
         st.info("""
-        **Natania Jessica Basaria Siahaan**  
+        **Natania Jessica Basaria Siahaan (021202600040)**  
         *Actuarial Science — Class 2*  
         Batch 2026
         """)
     with col2:
         st.info("""
-        **Mitchell Mafa**  
+        **Mitchell Mafa (021202600002)**  
         *Actuarial Science — Class 2*  
         Batch 2026
         """)
     with col3:
         st.info("""
-        **Kayyi**  
+        **Kayyisah Ramadhani (021202600045)**  
         *Actuarial Science — Class 2*  
         Batch 2026
         """)
