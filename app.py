@@ -231,9 +231,9 @@ def matrix_figure(M, xlabels, ylabels, colorscale, fmt="d", height=None) -> go.F
 # ==========================================
 ASSET_BASE = "https://customer-assets-m6fa6gv7.emergentagent.net/job_actuarial-graphs--6pzut7yh/artifacts/"
 TEAM = [
-    ("Natania Jessica Basaria Siahaan", ASSET_BASE + "2b6a46183c45837a_Natania.webp"),
-    ("Mitchell Mafa", ASSET_BASE + "7fbc0f2111aa5121_Mitchell.webp"),
-    ("Kayyi", ASSET_BASE + "3faa2a663b000136_Kayyisah.webp"),
+    ("Natania Jessica Basaria Siahaan (021202600040)", ASSET_BASE + "2b6a46183c45837a_Natania.webp"),
+    ("Mitchell Mafa (021202600002)", ASSET_BASE + "7fbc0f2111aa5121_Mitchell.webp"),
+    ("Kayyisah Ramadhani (021202600045)", ASSET_BASE + "3faa2a663b000136_Kayyisah.webp"),
 ]
 
 
