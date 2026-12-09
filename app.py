@@ -231,9 +231,9 @@ def matrix_figure(M, xlabels, ylabels, colorscale, fmt="d", height=None) -> go.F
 # ==========================================
 ASSET_BASE = "https://customer-assets-m6fa6gv7.emergentagent.net/job_actuarial-graphs--6pzut7yh/artifacts/"
 TEAM = [
-    ("Natania Jessica Basaria Siahaan (021202600040)", ASSET_BASE + "2b6a46183c45837a_Natania.webp"),
-    ("Mitchell Mafa (021202600002)", ASSET_BASE + "7fbc0f2111aa5121_Mitchell.webp"),
-    ("Kayyisah Ramadhani (021202600045)", ASSET_BASE + "3faa2a663b000136_Kayyisah.webp"),
+    ("Natania Jessica Basaria Siahaan", ASSET_BASE + "2b6a46183c45837a_Natania.webp"),
+    ("Mitchell Mafa", ASSET_BASE + "7fbc0f2111aa5121_Mitchell.webp"),
+    ("Kayyi", ASSET_BASE + "3faa2a663b000136_Kayyisah.webp"),
 ]
 
 
@@ -265,7 +265,7 @@ def home() -> None:
     tools = [
         ("01 / Structure", "📊 Graph Matrix", "Build graphs from 7 families, check their properties, explore adjacency-matrix powers, and watch BFS / DFS traversals.", "", graph_page),
         ("02 / Algorithm", "🗺️ Java Route Finder", "Find the shortest route between Java cities, block cities to force detours, and replay Dijkstra's Algorithm step by step.", "card-dark", route_page),
-        ("03 / Application", "🧠 GNN Lab", "Walk through the 4 stages of a graph neural network — input graph, node features, message passing, node update.", "", gnn_page),
+        ("03 / Application", "🧠 GNN Simulator", "Walk through the 4 stages of a graph neural network — input graph, node features, message passing, node update.", "", gnn_page),
     ]
     cols = st.columns(3)
     for col, (kicker, title, desc, extra, target) in zip(cols, tools):
@@ -1077,7 +1077,7 @@ def gnn_stepper(cfg: dict) -> None:
 def gnn_lab() -> None:
     page_header(
         "Tool 03 / Graph Neural Networks",
-        "GNN <em>Lab</em>",
+        "GNN <em>Simulator</em>",
         "A step-by-step simulation of one graph neural network: build the input graph, assign node features, "
         "pass messages between neighbors, and update every node's representation.",
     )
@@ -1143,6 +1143,6 @@ def gnn_lab() -> None:
 home_page = st.Page(home, title="Home", icon="🏠", default=True)
 graph_page = st.Page(graph_matrix, title="Graph Matrix", icon="📊", url_path="graph-matrix")
 route_page = st.Page(route_finder, title="Java Route Finder", icon="🗺️", url_path="java-route-finder")
-gnn_page = st.Page(gnn_lab, title="GNN Lab", icon="🧠", url_path="gnn-lab")
+gnn_page = st.Page(gnn_lab, title="GNN Simulator", icon="🧠", url_path="gnn-simulator")
 
 st.navigation([home_page, graph_page, route_page, gnn_page], position="top").run()
