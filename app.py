@@ -59,6 +59,11 @@ section[data-testid="stSidebar"] {{ background: {CREAM_DARK}; border-right: 1px 
 .card:hover {{ transform: translateY(-3px); box-shadow: 0 12px 30px rgba(10,25,47,0.08); }}
 .card h4 {{ font-family: 'Playfair Display', serif; color: {NAVY}; margin: 0.4rem 0 0.3rem 0; font-size: 1.25rem; }}
 .card p {{ color: rgba(15,36,68,0.65); font-size: 0.9rem; margin: 0; }}
+.team-card {{ padding: 0.9rem 0.9rem 1.2rem 0.9rem; }}
+.team-photo {{ width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: #8B8FA3; margin-bottom: 0.9rem; }}
+.team-photo img {{ width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform .5s cubic-bezier(.2,.7,.2,1); }}
+.team-card:hover .team-photo img {{ transform: scale(1.04); }}
+.team-card .kicker, .team-card h4, .team-card p {{ padding: 0 0.35rem; }}
 .card-dark {{ background: {NAVY}; border-color: {NAVY}; }}
 .card-dark h4, .card-dark p {{ color: #F4EFE6 !important; }}
 .formula {{ border-left: 4px solid {TEAL}; background: {CREAM_DARK}; border-radius: 0 12px 12px 0; padding: 0.85rem 1.1rem; color: {NAVY}; margin: 0.4rem 0; }}
@@ -224,6 +229,14 @@ def matrix_figure(M, xlabels, ylabels, colorscale, fmt="d", height=None) -> go.F
 # ==========================================
 # PAGE 1: HOME & TEAM INTRODUCTION
 # ==========================================
+ASSET_BASE = "https://customer-assets-m6fa6gv7.emergentagent.net/job_actuarial-graphs--6pzut7yh/artifacts/"
+TEAM = [
+    ("Natania Jessica Basaria Siahaan", ASSET_BASE + "2b6a46183c45837a_Natania.webp"),
+    ("Mitchell Mafa", ASSET_BASE + "7fbc0f2111aa5121_Mitchell.webp"),
+    ("Kayyi", ASSET_BASE + "3faa2a663b000136_Kayyisah.webp"),
+]
+
+
 def home() -> None:
     page_header(
         "Actuarial Science · Class 2 · Batch 2026",
@@ -240,9 +253,10 @@ def home() -> None:
 
     st.markdown("### Meet our team")
     cols = st.columns(3)
-    for i, name in enumerate(["Natania Jessica Basaria Siahaan", "Mitchell Mafa", "Kayyi"]):
+    for i, (name, photo) in enumerate(TEAM):
         cols[i].markdown(
-            f'<div class="card"><div class="kicker">0{i + 1}</div><h4>{name}</h4>'
+            f'<div class="card team-card"><div class="team-photo"><img src="{photo}" alt="Photo of {name}" loading="lazy"></div>'
+            f'<div class="kicker">0{i + 1}</div><h4>{name}</h4>'
             f"<p>Actuarial Science · Class 2 · Batch 2026</p></div>",
             unsafe_allow_html=True,
         )
