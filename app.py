@@ -7,6 +7,9 @@ import networkx as nx
 import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 
 # Must be the first Streamlit command
 st.set_page_config(
